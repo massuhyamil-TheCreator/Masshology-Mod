@@ -43,7 +43,8 @@ public class CabrunuAi {
     private static void initIdleActivity(Brain<CabrunuEntity> brain) {
         brain.addActivityWithConditions(Activity.IDLE, ImmutableList.of(
                 Pair.of(0, SetEntityLookTargetSometimes.create(EntityType.PLAYER, 6.0F, UniformInt.of(30, 60))),
-                Pair.of(0, new AnimalMakeLove(ModEntities.CABRUNU.get())),                Pair.of(1, new FollowTemptation((entity) -> 1.25F)),
+                Pair.of(0, new AnimalMakeLove(ModEntities.CABRUNU.get())),
+                Pair.of(1, new FollowTemptation((entity) -> 1.25F)),
                 Pair.of(2, BabyFollowAdult.create(ADULT_FOLLOW_RANGE, 1.25F)),
                 Pair.of(3, new RunOne<>(ImmutableList.of(
                         Pair.of(RandomStroll.stroll(1.0F), 2),
@@ -54,6 +55,9 @@ public class CabrunuAi {
                 Pair.of(MemoryModuleType.LONG_JUMP_MID_JUMP, MemoryStatus.VALUE_ABSENT)
         ));
     }
+    public static void updateActivity(CabrunuEntity cabrunu) {
+        cabrunu.getBrain().setActiveActivityToFirstValid(ImmutableList.of(Activity.RAM, Activity.LONG_JUMP, Activity.IDLE));
+    }
 
     private static void initCoreActivity(Brain<CabrunuEntity> brain) {
         brain.addActivity(Activity.CORE, 0, ImmutableList.of(
@@ -61,6 +65,7 @@ public class CabrunuAi {
                 new AnimalPanic<>(2.0F),
                 new LookAtTargetSink(45, 90),
                 new MoveToTargetSink(),
+                new CountDownCooldownTicks(MemoryModuleType.TEMPTATION_COOLDOWN_TICKS),
                 new CountDownCooldownTicks(MemoryModuleType.LONG_JUMP_COOLDOWN_TICKS),
                 new CountDownCooldownTicks(MemoryModuleType.RAM_COOLDOWN_TICKS)
         ));

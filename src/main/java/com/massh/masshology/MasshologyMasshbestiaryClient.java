@@ -32,5 +32,6 @@ public class MasshologyMasshbestiaryClient {
     @SubscribeEvent
     static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.DRAUGR_WARRIOR.get(), com.massh.masshology.client.renderer.DraugrRenderer::new);
+        event.registerEntityRenderer(ModEntities.CABRUNU.get(), com.massh.masshology.client.renderer.CabrunuRenderer::new);
     }
 }
