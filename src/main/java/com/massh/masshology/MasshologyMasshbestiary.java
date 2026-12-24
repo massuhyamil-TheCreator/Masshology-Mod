@@ -56,7 +56,9 @@ public class MasshologyMasshbestiary {
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(EXAMPLE_ITEM.get());
+                output.accept(ModEntities.CABRUNU_SPAWN_EGG.get());
+                output.accept(ModEntities.DRAUGR_WARRIOR_SPAWN_EGG.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -67,9 +69,9 @@ public class MasshologyMasshbestiary {
 
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
+        ModBlocks.BLOCKS.register(modEventBus);
         modEventBus.addListener(ModEntities::registerAttributes);
         // Register the Deferred Register to the mod event bus so items get registered
-        ModBlocks.BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);

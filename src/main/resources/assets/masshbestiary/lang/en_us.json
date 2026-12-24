@@ -5,6 +5,8 @@
   "item.masshbestiary.example_item": "Example Item",
   "entity.masshbestiary.cabrunu": "Cabrunu",
   "item.masshbestiary.cabrunu_spawn_egg": "Cabrunu Spawn Egg",
+  "entity.masshbestiary.draugr_warrior": "Draugr Warrior",
+  "item.masshbestiary.draugr_warrior_spawn_egg": "Draugr Warrior Spawn Egg",
 
   "masshbestiary.configuration.title": "Masshology - Masshbestiary Configs",
   "masshbestiary.configuration.section.masshbestiary.common.toml": "Masshology - Masshbestiary Configs",
