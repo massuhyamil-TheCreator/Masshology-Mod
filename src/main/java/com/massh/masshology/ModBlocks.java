@@ -15,15 +15,16 @@ public class ModBlocks {
             DeferredRegister.createBlocks(MasshologyMasshbestiary.MODID);
 
     public static final DeferredBlock<GlowLichenBlock> MUSGO_GLACIAL =
-            BLOCKS.register("musgo_glacial",
-                    () -> new GlowLichenBlock(BlockBehaviour.Properties.of()
+            BLOCKS.registerBlock("musgo_glacial",
+                    GlowLichenBlock::new,
+                    BlockBehaviour.Properties.of()
                             .mapColor(MapColor.PLANT)
                             .replaceable()
                             .noCollision()
                             .strength(0.2F)
-                            .sound(net.minecraft.world.level.block.SoundType.GLOW_LICHEN)
+                            .sound(SoundType.GLOW_LICHEN)
                             .lightLevel(GlowLichenBlock.emission(7))
-                            .pushReaction(PushReaction.DESTROY)));
+                            .pushReaction(PushReaction.DESTROY));
 
     public static final DeferredItem<BlockItem> MUSGO_GLACIAL_ITEM =
             MasshologyMasshbestiary.ITEMS.registerSimpleBlockItem("musgo_glacial", MUSGO_GLACIAL);
